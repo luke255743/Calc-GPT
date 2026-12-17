@@ -1,0 +1,58 @@
+[
+  {
+    "engine": "chromium",
+    "version": "160.0.8195.19",
+    "bench": [
+      {
+        "backend": "WASM SIMD",
+        "n": 48,
+        "errors": [],
+        "ms": 260.5,
+        "tokens": 829,
+        "tps": 3182
+      },
+      {
+        "backend": "JS FP32",
+        "n": 48,
+        "errors": [],
+        "ms": 1878.9,
+        "tokens": 829,
+        "tps": 441
+      }
+    ],
+    "video": [
+      4,
+      0.715016,
+      null
+    ],
+    "offline": "4.9 ms"
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "bench": [
+      {
+        "backend": "WASM SIMD",
+        "n": 48,
+        "errors": [],
+        "ms": 234,
+        "tokens": 829,
+        "tps": 3543
+      },
+      {
+        "backend": "JS FP32",
+        "n": 48,
+        "errors": [],
+        "ms": 1691,
+        "tokens": 829,
+        "tps": 490
+      }
+    ],
+    "video": [
+      4,
+      0.47997629132602215,
+      null
+    ],
+    "offline": "6.0 ms"
+  }
+]

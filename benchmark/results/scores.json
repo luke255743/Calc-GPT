@@ -1,0 +1,98 @@
+{
+  "seed": 20261217,
+  "target_per_kind": 1000,
+  "original_unique": 797,
+  "groups": {
+    "add": {
+      "instant": [
+        924,
+        1000
+      ],
+      "thinking": [
+        998,
+        1000
+      ]
+    },
+    "sub": {
+      "instant": [
+        834,
+        1000
+      ],
+      "thinking": [
+        992,
+        1000
+      ]
+    },
+    "mul": {
+      "instant": [
+        778,
+        802
+      ],
+      "thinking": [
+        799,
+        802
+      ]
+    },
+    "div": {
+      "instant": [
+        742,
+        780
+      ],
+      "thinking": [
+        779,
+        780
+      ]
+    },
+    "rem": {
+      "instant": [
+        525,
+        571
+      ],
+      "thinking": [
+        566,
+        571
+      ]
+    },
+    "decimal": {
+      "instant": [
+        986,
+        1000
+      ],
+      "thinking": [
+        986,
+        1000
+      ]
+    },
+    "mix": {
+      "instant": [
+        545,
+        1000
+      ],
+      "thinking": [
+        992,
+        1000
+      ]
+    },
+    "paren": {
+      "instant": [
+        677,
+        1000
+      ],
+      "thinking": [
+        994,
+        1000
+      ]
+    },
+    "extra": {
+      "instant": [
+        0,
+        1000
+      ],
+      "thinking": [
+        0,
+        1000
+      ]
+    }
+  },
+  "sha256": "ed475f3c8eef2b858998d8eb3895a38c08ab8e1110f334d06e2b395d88909112"
+}

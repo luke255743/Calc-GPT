@@ -1,0 +1,15 @@
+{
+  "architecture": "decoder-only",
+  "parameters": 2433435,
+  "hidden_size": 192,
+  "attention_heads": 6,
+  "num_layers": 6,
+  "intermediate_size": 640,
+  "activation": "gelu",
+  "layer_norm_eps": 1e-05,
+  "context_length": 256,
+  "vocab_size": 27,
+  "dtype": "float32",
+  "position_embedding": "learned_absolute",
+  "sha256": "0344c1f6d09e9562c4e7b52aa68f8262d4092aeea90cfa13b2df4f15a17ee091"
+}

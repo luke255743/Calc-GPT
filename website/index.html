@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Calc-GPT · 小模型，大推理。</title>
+<meta name="description" content="ECT-003 · 直接在浏览器运行 Calc-GPT。比较同一道算式的直接回答与分步推理，查看真实模型输出与评测记录。">
+<link rel="icon" href="assets/calc.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width=".5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"/></symbol>
+<symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.6"/><path d="M2.4 12h19.2"/></symbol>
+<symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.3"/><circle cx="18" cy="5" r="2.3"/><circle cx="12" cy="19" r="2.3"/><path d="M6 7.5V9c0 4 6 1 6 6v1m6-8.5V9c0 4-6 1-6 6"/></symbol>
+<symbol id="copy-glyph" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><img alt="" width="32" height="32" src="assets/calc.svg">Calc-GPT</a>
+<nav><a href="#lab" data-l="lab">体验</a><a href="#results" data-l="results">评测</a><a href="#model" data-l="model">模型</a><a href="#download" data-l="downloads">下载</a></nav>
+<div class="actions">
+<label class="lang"><svg><use href="#world"/></svg><span id="locale">中文</span><select id="language" aria-label="语言 / Language / 言語"><option value="zh">简体中文</option><option value="en">English</option><option value="ja">日本語</option></select></label>
+<button class="icon" id="theme" type="button"><svg><use href="#moon"/></svg></button>
+<a class="tinybtn" href="#download" id="srcTop"><svg><use href="#branch"/></svg><span data-l="source">源代码</span></a>
+</div></div></header>
+<main id="home">
+<section class="hero wrap">
+<div class="intro"><div class="eyebrow"><i></i> ECT–003 <b>/</b> v1.0 Ultimate Reasoner</div>
+<h1><span data-l="one">小模型，</span><br><span data-l="two">大推理</span><em data-l="dot">。</em></h1>
+<p data-l="desc">一个从零训练的微型数学推理模型。用 243 万个参数，在浏览器里一步步解算术题。</p>
+<div class="cta"><a class="primary" href="#lab"><span data-l="start">立即体验</span><svg><use href="#arrow"/></svg></a><button id="watch"><svg><use href="#play"/></svg><span data-l="watch">观看宣传片</span></button></div>
+</div>
+<div id="object" aria-hidden="true">
+ <div class="dots"></div><div class="floor"></div>
+ <div id="layers"><img src="assets/layer0.webp" style="--k:-2.5" alt=""><img src="assets/layer1.webp" style="--k:-1.5" alt=""><img src="assets/layer2.webp" style="--k:-.5" alt=""><img src="assets/layer3.webp" style="--k:.5" alt=""><img src="assets/layer4.webp" style="--k:1.5" alt=""><img src="assets/layer5.webp" style="--k:2.5" alt=""></div>
+</div>
+</section>
+<section class="wrap lab" id="lab">
+ <div class="sectionHead"><h2 data-l="try">试一道题</h2><div id="status" class="status"><i></i><span id="state" role="status"></span><progress id="progress" value="0" max="1"></progress></div></div>
+ <div class="console">
+ <div class="inputpane">
+ <div class="modes" role="group"><button id="instant" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></svg><span data-l="instant">直接回答</span></button><button id="thinking" aria-pressed="true"><svg><use href="#stack"/></svg><span data-l="thinking">分步推理</span></button></div>
+ <form id="request">
+ <div class="box"><input id="expr" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="100" value="30 + 27 × 3" aria-label="算式"><button id="clear" type="button" class="icon">×</button></div>
+ <div class="keys" id="keys"><button type="button">+</button><button type="button">−</button><button type="button">×</button><button type="button">÷</button><button type="button">(</button><button type="button">)</button><button type="button">.</button></div>
+ <div class="examples"><span data-l="examples">试试</span><button type="button">30+27×3</button><button type="button">377÷7</button><button type="button">9.1−83.2</button><button type="button">(38+47)×6</button></div>
+ <div class="runrow"><button id="run" class="primary" type="submit"><span data-l="run">开始推理</span><svg><use href="#arrow"/></svg></button><span class="subtle" id="local" data-l="local">输入仅在本机处理</span></div>
+ </form>
+ </div>
+ <div class="outputpane">
+  <div class="outtop"><strong data-l="out">模型输出</strong><button class="icon" id="copy" disabled><svg><use href="#copy-glyph"/></svg></button></div>
+  <div id="visual"><div id="empty"><div id="plot" aria-hidden="true"></div><p data-l="ready">选一道例题，看看模型怎么想。</p></div><ol id="steps"></ol><div id="answer" aria-live="polite"></div><div id="message" role="status"></div></div>
+  <details id="trace" hidden><summary data-l="trace">原始生成序列</summary><code id="raw"></code></details>
+  <dl class="metrics"><div><dt data-l="elapsed">推理用时</dt><dd id="time">—</dd></div><div><dt data-l="tokens">生成词元</dt><dd id="count">—</dd></div><div><dt data-l="speed">词元 / 秒</dt><dd id="rate">—</dd></div></dl>
+ </div>
+ </div>
+ <div class="hint"><p data-l="caution">实验模型可能算错。适用于部分基础算式，分步过程也可能出错。</p><a href="#scope" data-l="scope">支持哪些算式？</a></div>
+</section>
+<section id="results" class="wrap section">
+ <div class="sectionHead"><h2 data-l="contrast">同一组题，两种答法</h2><div class="tabs"><button aria-pressed="true" id="old" data-l="orig">原始评测</button><button aria-pressed="false" id="new" data-l="ind">独立评测</button></div></div>
+ <div class="charts"><div><div id="scores"></div><p id="sampleNote"></p></div><div id="bars"></div></div>
+ <div class="boundary"><strong data-l="limit">模型的边界</strong><p data-l="ood"></p></div>
+</section>
+<section id="model" class="wrap section">
+ <div class="sectionHead"><h2 data-l="inside">模型内部</h2></div>
+ <div class="inside">
+ <div class="wafer"><div class="strip" id="strip"></div><div class="figure"><span data-l="wafer">注意力权重采样</span><span>6 × 32 × 32</span></div></div>
+ <div><p data-l="arch"></p><dl class="specs" id="specs"></dl></div>
+ </div>
+ <details class="more" id="scope"><summary data-l="scope"></summary><p data-l="types"></p></details>
+ <details class="more"><summary data-l="training"></summary><p data-l="traintext"></p></details>
+ <details class="more"><summary data-l="method"></summary><p data-l="evaltext"></p></details>
+ <details class="more"><summary data-l="private"></summary><p data-l="privacy"></p></details>
+</section>
+<section id="download" class="wrap section">
+ <div class="sectionHead"><h2 data-l="take"></h2></div>
+ <div class="files">
+  <a id="offline" href="Calc-GPT-Offline.html" download="Calc-GPT-Offline.html"><svg><use href="#dl"/></svg><strong data-l="offline"></strong><span data-l="html"></span></a>
+  <a id="weights" href="model.safetensors" download="model.safetensors"><svg><use href="#dl"/></svg><strong data-l="weights"></strong><span>FP32 · Safetensors · 9.29 MiB</span></a>
+  <a id="source" href="Calc-GPT-source.zip" download><svg><use href="#branch"/></svg><strong data-l="sourceFull"></strong><span data-l="zip"></span></a>
+ </div>
+ <div class="footnotes"><a href="predictions.jsonl" download id="rows" data-l="rows"></a><a id="github" hidden>GitHub ↗</a><a id="license" href="LICENSE" download>CC BY-NC-SA 4.0</a></div>
+</section>
+</main>
+<footer><div class="wrap bottom"><div class="brand"><img src="assets/calc.svg" alt="" width="26" height="26">Calc-GPT</div><div>ECT–003 &nbsp; / &nbsp; Everything Can Be Trained.</div><p data-l="credit"></p></div></footer>
+<dialog id="movie"><button id="close" class="icon">×</button><video controls playsinline preload="none"></video><p data-l="sound"></p></dialog>
+<noscript>请启用 JavaScript 运行模型。Enable JavaScript to run Calc-GPT.</noscript>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body></html>

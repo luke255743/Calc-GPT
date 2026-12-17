@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite Calc-GPT when using this model or benchmark."
+title: "Calc-GPT v1.0 Ultimate Reasoner"
+type: software
+authors:
+  - name: "Everything Can Be Trained (ECT)"
+version: "1.0.0"
+license: CC-BY-NC-SA-4.0
+abstract: "A small arithmetic language model with local inference and two generation modes. See NOTICE.md for asset exceptions."

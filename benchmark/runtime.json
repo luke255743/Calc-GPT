@@ -1,0 +1,12 @@
+{
+  "n": 16306,
+  "hits": 13117,
+  "outside": 0,
+  "ms": 89671.13382300064,
+  "tokens": 278464,
+  "baseline": 41517056,
+  "loaded": 74727424,
+  "peakKiB": 125360,
+  "disagreements": 0,
+  "examples": []
+}

@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.tmp
+dist/
+recheck/
+*.zip
+.env*
+.astro/
+node_modules/
+
+.ruff_cache/
